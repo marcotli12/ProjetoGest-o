@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Agro Serviços - Bem-vindo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link class="rtl" rel="stylesheet" href="style.css">
+</head>
+<body class="body-centered">
+
+    <div class="welcome-card">
+        <div class="welcome-header">
+            <span class="welcome-logo">🌱 COFFE SERVIÇOS </span>
+            <h1>Plataforma de Gestão Cafeeira</h1>
+            <p>Selecione o seu perfil para acessar o painel correspondente.</p>
+        </div>
+        
+        <div class="profile-selection">
+            <a href="/comprar.html" class="profile-btn js-tilt-profile">
+                <div class="icon">🧑‍🌾</div>
+                <h3>Portal do Produtor</h3>
+                <p>Comprar mudas de café e gerenciar pedidos</p>
+            </a>
+            
+            <a href="/login-adm.html" class="profile-btn js-tilt-profile">
+                <div class="icon">💼</div>
+                <h3>Portal do Administrador</h3>
+                <p>Controlar despesas, adiantamentos e fluxo de caixa</p>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.js-tilt-profile');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const cardRect = card.getBoundingClientRect();
+                const cardWidth = cardRect.width;
+                const cardHeight = cardRect.height;
+                
+                const mouseX = e.clientX - cardRect.left - cardWidth / 2;
+                const mouseY = e.clientY - cardRect.top - cardHeight / 2;
+                
+                const maxTilt = 15;
+                const tiltX = (mouseY / (cardHeight / 2)) * -maxTilt;
+                const tiltY = (mouseX / (cardWidth / 2)) * maxTilt;
+                
+                card.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-8px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+            });
+        });
+    </script>
+</body>
+</html>

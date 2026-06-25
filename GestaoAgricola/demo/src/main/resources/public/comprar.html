@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro - Comprar Mudas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <span class="logo">🌱 V-Agro Serviços</span>
+            <div class="nav-links">
+                <a href="comprar.html" class="active">Comprar Mudas</a>
+                <a href="index.html" class="btn-logout">Sair</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>Encomenda de Mudas de Café</h1>
+            <p>Selecione a variedade e a quantidade desejada para a sua lavoura.</p>
+        </header>
+
+        <div class="grid-forms">
+            <section class="card">
+                <h2>Variedades Disponíveis no Viveiro</h2>
+                <div class="table-gestao">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Variedade</th>
+                                <th>Preço Unitário</th>
+                                <th>Disponível</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Fazer Novo Pedido</h2>
+                <form action="/fazer-pedido" method="POST">
+                    <div class="form-group">
+                        <label for="nomeProdutor">Seu Nome / Nome do Produtor</label>
+                        <input type="text" id="nomeProdutor" name="nomeProdutor" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="idMuda">ID da Muda Escolhida</label>
+                        <input type="number" id="idMuda" name="idMuda" placeholder="Ex: 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantidade">Quantidade de Mudas</label>
+                        <input type="number" id="quantidade" name="quantidade" min="1" placeholder="Mínimo 1 un" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="background-color: #198754; border-color: #198754;">Confirmar</button>
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
